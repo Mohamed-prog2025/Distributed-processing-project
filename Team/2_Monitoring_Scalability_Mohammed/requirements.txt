@@ -1,0 +1,6 @@
+numpy
+psutil
+matplotlib
+dask[distributed]
+bokeh
+pytest
