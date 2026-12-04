@@ -1,0 +1,7 @@
+numpy
+pandas
+dask[distributed]
+psutil
+matplotlib
+scikit-learn
+networkx
