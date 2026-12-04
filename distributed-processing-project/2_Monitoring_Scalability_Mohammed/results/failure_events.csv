@@ -1,3 +1,0 @@
-time,event,worker,details
-1.0506012439727783,worker_lost,tcp://127.0.0.1:65444,task-30fdb276-0;task-30fdb276-14;task-30fdb276-17;task-30fdb276-22;task-30fdb276-25;task-30fdb276-29;task-30fdb276-33;task-30fdb276-37;task-30fdb276-4;task-30fdb276-41;task-30fdb276-44;task-30fdb276-8
-4.046270847320557,worker_joined,tcp://127.0.0.1:65470,
