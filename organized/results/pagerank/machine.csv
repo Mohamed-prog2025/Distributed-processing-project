@@ -1,0 +1,2 @@
+platform,python,physical_cores,logical_cores,ram_gb,numpy
+Windows-10-10.0.22621-SP0,3.8.0,4,8,15.9,1.24.4

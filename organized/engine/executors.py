@@ -33,6 +33,14 @@ from engine.tasks import TaskResult, execute_task, warmup
 MAX_INFRA_RETRIES = 3   # how many times one task may be re-run after a worker died
 
 
+
+def _shutdown_executor(exe, wait: bool) -> None:
+    """Executor.shutdown(cancel_futures=True) exists only on Python >= 3.9; Python 3.8 raises TypeError."""
+    try:
+        exe.shutdown(wait=wait, cancel_futures=True)
+    except TypeError:
+        exe.shutdown(wait=wait)
+
 class _NotReady(Exception):
     """Result of a finished future could not be fetched yet (e.g. its worker just died)."""
 
@@ -201,7 +209,7 @@ class MultiprocessingExecutor(_ParallelBase):
                 p.terminate()
             except Exception:
                 pass
-        pool.exe.shutdown(wait=False, cancel_futures=True)
+        _shutdown_executor(pool.exe, wait=False)
 
     def _restart(self, pool: _Pool, n: int) -> None:
         self._kill(pool)
@@ -223,7 +231,7 @@ class MultiprocessingExecutor(_ParallelBase):
     def shutdown(self) -> None:
         for pools in self._pools.values():
             for pool in pools:
-                pool.exe.shutdown(wait=True, cancel_futures=True)
+                _shutdown_executor(pool.exe, wait=True)
         self._pools.clear()
         self._warmed.clear()
 

@@ -1,0 +1,7 @@
+case,chunk_size,mode,iterations,max_diff_vs_sequential,max_diff_vs_networkx,max_diff_vs_plain_loop,result
+tiny graph (30 nodes),7,multiprocessing,136,0.00e+00,6.86e-11,2.78e-17,PASS
+tiny graph (30 nodes),7,distributed,136,0.00e+00,6.86e-11,2.78e-17,PASS
+small graph (500 nodes),10,multiprocessing,29,0.00e+00,1.95e-12,1.73e-17,PASS
+small graph (500 nodes),10,distributed,29,0.00e+00,1.95e-12,1.73e-17,PASS
+"medium graph (3,000 nodes)",7,multiprocessing,28,0.00e+00,3.32e-12,1.56e-17,PASS
+"medium graph (3,000 nodes)",7,distributed,28,0.00e+00,3.32e-12,1.56e-17,PASS
