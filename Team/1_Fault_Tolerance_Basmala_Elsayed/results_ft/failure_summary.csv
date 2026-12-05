@@ -1,0 +1,2 @@
+n_workers_initial,active_workers_end,total_tasks,completed_tasks,failed_tasks,kill_after_sec,killed_worker,worker_lost_events_count,rescheduled_tasks_count,baseline_time_sec,failure_time_sec,time_diff_sec,time_increase_pct,results_valid,experiment_passed
+4,3,40,40,0,0.08,tcp://127.0.0.1:54123,1,0,2.016,1.5487,-0.4672,-23.18,True,True
