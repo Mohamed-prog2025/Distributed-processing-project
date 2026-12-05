@@ -69,5 +69,5 @@ python run_experiments.py scalability
 | `algorithms/` graph files | Mariam | Uploaded |
 | `pagerank/` | Mohamed Magdy | Pending |
 | `algorithms/kmeans*.py` | Janna | Uploaded |
-| `results_charts/` | Basmala Nagdy | Pending |
+| `results_charts/` | Basmala Nagdy | Uploaded |
 | `gui/` | Tasneem | Pending |
