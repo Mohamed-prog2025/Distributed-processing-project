@@ -214,3 +214,27 @@ This project is a collaborative academic project developed by the team members, 
 *Parallelism • Distributed Systems • Performance • Scalability*
 
 </div>
+## 👥 Our Team
+
+We are a team of 10 members, each contributing to a different component of the Distributed Processing Project.
+
+| # | Team Member | Responsibility |
+|---|---|---|
+| 1 | Judy | Execution Engine & Demo Algorithms |
+| 2 | Janna | K-Means Clustering |
+| 3 | Mariam | Graph Algorithms (BFS & Degree Centrality) |
+| 4 | Badr | Monte Carlo (Sequential & Multi-Core) |
+| 5 | Amir | Monte Carlo (Distributed) |
+| 6 | Mohammed | Monitoring, Load Balancing & Scalability |
+| 7 | Basmala Elsayed | Fault Tolerance |
+| 8 | Mohamed Magdy | PageRank |
+| 9 | Tasneem | Graphical User Interface (GUI) |
+| 10 | Basmala Nagdy | Results Charts & Visualization |
+
+---
+
+<div align="center">
+
+**Together, We Build Distributed Solutions! ⚡**
+
+</div>
