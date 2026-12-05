@@ -1,0 +1,218 @@
+source,problem,experiment,mode,workers,size,chunk_size,time_s,reps
+Badr,Monte Carlo,size,sequential,1,100000,50000,0.007329786333334217,
+Badr,Monte Carlo,size,multicore,2,100000,50000,0.027624285999995852,
+Badr,Monte Carlo,size,sequential,1,1000000,50000,0.07472783666666771,
+Badr,Monte Carlo,size,multicore,2,1000000,50000,0.10729834733333139,
+Badr,Monte Carlo,size,sequential,1,10000000,50000,0.8667177083333352,
+Badr,Monte Carlo,size,multicore,2,10000000,50000,0.757251168000001,
+Badr,Monte Carlo,workers,sequential,1,1000000,50000,0.0824887615999927,
+Badr,Monte Carlo,workers,multicore,1,1000000,50000,0.11508948079999755,
+Badr,Monte Carlo,workers,sequential,1,1000000,50000,0.08534078459999535,
+Badr,Monte Carlo,workers,multicore,2,1000000,50000,0.10088515220000147,
+Badr,Monte Carlo,workers,sequential,1,1000000,50000,0.07201167859999771,
+Badr,Monte Carlo,workers,multicore,4,1000000,50000,0.11042195120000145,
+Badr,Monte Carlo,chunk,sequential,1,1000000,100,0.6845539971999983,
+Badr,Monte Carlo,chunk,multicore,2,1000000,100,2.3422628952000024,
+Badr,Monte Carlo,chunk,sequential,1,1000000,1000,0.13613627479999763,
+Badr,Monte Carlo,chunk,multicore,2,1000000,1000,0.29105701119999877,
+Badr,Monte Carlo,chunk,sequential,1,1000000,10000,0.0949998665999999,
+Badr,Monte Carlo,chunk,multicore,2,1000000,10000,0.1297964562000004,
+Badr,Monte Carlo,chunk,sequential,1,1000000,50000,0.07969817560000081,
+Badr,Monte Carlo,chunk,multicore,2,1000000,50000,0.09988405400000318,
+Amir,Monte Carlo,size,sequential,1,100000,50000,0.01880279999998417,
+Amir,Monte Carlo,size,multicore,2,100000,50000,2.7420730333333267,
+Amir,Monte Carlo,size,distributed,2,100000,50000,0.028295333333327715,
+Amir,Monte Carlo,size,sequential,1,1000000,50000,0.1526568666666511,
+Amir,Monte Carlo,size,multicore,2,1000000,50000,2.8852697333333404,
+Amir,Monte Carlo,size,distributed,2,1000000,50000,0.22259536666664795,
+Amir,Monte Carlo,size,sequential,1,10000000,50000,1.544924299999991,
+Amir,Monte Carlo,size,multicore,2,10000000,50000,3.90764356666665,
+Amir,Monte Carlo,size,distributed,2,10000000,50000,1.871921933333283,
+Amir,Monte Carlo,workers,sequential,1,1000000,50000,0.16586662000000274,
+Amir,Monte Carlo,workers,multicore,1,1000000,50000,3.2100371600000073,
+Amir,Monte Carlo,workers,distributed,1,1000000,50000,0.28034867999995183,
+Amir,Monte Carlo,workers,sequential,1,1000000,50000,0.15574986000000307,
+Amir,Monte Carlo,workers,multicore,2,1000000,50000,3.0739080799999896,
+Amir,Monte Carlo,workers,distributed,2,1000000,50000,0.20358848000000762,
+Amir,Monte Carlo,workers,sequential,1,1000000,50000,0.15247481999999762,
+Amir,Monte Carlo,workers,multicore,4,1000000,50000,3.2064047000000073,
+Amir,Monte Carlo,workers,distributed,4,1000000,50000,0.17812612000002445,
+Amir,Monte Carlo,workers,sequential,1,1000000,50000,0.1539400999999998,
+Amir,Monte Carlo,workers,multicore,8,1000000,50000,4.44894482000002,
+Amir,Monte Carlo,workers,distributed,8,1000000,50000,0.24674572000001263,
+Amir,Monte Carlo,chunk,sequential,1,1000000,100,3.531426540000001,
+Amir,Monte Carlo,chunk,multicore,2,1000000,100,16.053414280000002,
+Amir,Monte Carlo,chunk,distributed,2,1000000,100,29.180275840000014,
+Amir,Monte Carlo,chunk,sequential,1,1000000,1000,0.442394280000002,
+Amir,Monte Carlo,chunk,multicore,2,1000000,1000,4.524372559999994,
+Amir,Monte Carlo,chunk,distributed,2,1000000,1000,3.1178121800000325,
+Amir,Monte Carlo,chunk,sequential,1,1000000,10000,0.18320719999999824,
+Amir,Monte Carlo,chunk,multicore,2,1000000,10000,2.929112999999995,
+Amir,Monte Carlo,chunk,distributed,2,1000000,10000,0.3614234400000214,
+Amir,Monte Carlo,chunk,sequential,1,1000000,50000,0.1589139800000055,
+Amir,Monte Carlo,chunk,multicore,2,1000000,50000,2.906111599999997,
+Amir,Monte Carlo,chunk,distributed,2,1000000,50000,0.19710198000000217,
+Mohamed Magdy,PageRank,size,sequential,1,2000,500,0.010684,2.0
+Mohamed Magdy,PageRank,size,multicore,8,2000,500,0.161886,2.0
+Mohamed Magdy,PageRank,size,distributed,8,2000,500,1.590106,2.0
+Mohamed Magdy,PageRank,size,sequential,1,10000,500,0.062463,2.0
+Mohamed Magdy,PageRank,size,multicore,8,10000,500,0.688287,2.0
+Mohamed Magdy,PageRank,size,distributed,8,10000,500,9.461159,2.0
+Mohamed Magdy,PageRank,workers,sequential,1,10000,500,0.10324,2.0
+Mohamed Magdy,PageRank,workers,multicore,1,10000,500,0.778011,2.0
+Mohamed Magdy,PageRank,workers,multicore,2,10000,500,0.875038,2.0
+Mohamed Magdy,PageRank,workers,multicore,4,10000,500,0.82113,2.0
+Mohamed Magdy,PageRank,workers,multicore,8,10000,500,0.814231,2.0
+Mohamed Magdy,PageRank,workers,distributed,1,10000,500,4.551321,2.0
+Mohamed Magdy,PageRank,workers,distributed,2,10000,500,4.548099,2.0
+Mohamed Magdy,PageRank,workers,distributed,4,10000,500,5.00169,2.0
+Mohamed Magdy,PageRank,workers,distributed,8,10000,500,9.163769,2.0
+Mohamed Magdy,PageRank,chunk,multicore,8,10000,100,4.62509,2.0
+Mohamed Magdy,PageRank,chunk,distributed,8,10000,100,27.441747,2.0
+Mohamed Magdy,PageRank,chunk,multicore,8,10000,1000,0.479958,2.0
+Mohamed Magdy,PageRank,chunk,distributed,8,10000,1000,3.973504,2.0
+Mohamed Magdy,PageRank,chunk,multicore,8,10000,5000,0.203699,2.0
+Mohamed Magdy,PageRank,chunk,distributed,8,10000,5000,1.618243,2.0
+Mohamed Magdy,PageRank,chunk,multicore,8,10000,10000,0.263108,2.0
+Mohamed Magdy,PageRank,chunk,distributed,8,10000,10000,1.38314,2.0
+Mohammed (results),Demo workload,workers,sequential,1,100000,50000,0.011440133365492025,
+Mohammed (results),Demo workload,workers,multicore,1,100000,50000,0.009757333357507983,
+Mohammed (results),Demo workload,workers,multicore,2,100000,50000,0.006092333351261914,
+Mohammed (results),Demo workload,workers,multicore,4,100000,50000,0.01179943330741177,
+Mohammed (results),Demo workload,workers,multicore,12,100000,50000,0.022789166658185422,
+Mohammed (results),Demo workload,workers,distributed,1,100000,50000,0.018300299998372793,
+Mohammed (results),Demo workload,workers,distributed,2,100000,50000,0.01837339997291565,
+Mohammed (results),Demo workload,workers,distributed,4,100000,50000,0.014802199982417127,
+Mohammed (results),Demo workload,workers,distributed,12,100000,50000,0.0418112666423743,
+Mohammed (results),Demo workload,workers,sequential,1,1000000,50000,0.06759439998616774,
+Mohammed (results),Demo workload,workers,multicore,1,1000000,50000,0.0725710333402579,
+Mohammed (results),Demo workload,workers,multicore,2,1000000,50000,0.0379514666662241,
+Mohammed (results),Demo workload,workers,multicore,4,1000000,50000,0.02616413337333749,
+Mohammed (results),Demo workload,workers,multicore,12,1000000,50000,0.023909200021686654,
+Mohammed (results),Demo workload,workers,distributed,1,1000000,50000,0.10282743338029832,
+Mohammed (results),Demo workload,workers,distributed,2,1000000,50000,0.0803015666315332,
+Mohammed (results),Demo workload,workers,distributed,4,1000000,50000,0.11411903332918882,
+Mohammed (results),Demo workload,workers,distributed,12,1000000,50000,0.1381538666319102,
+Mohammed (results),Demo workload,workers,sequential,1,10000000,50000,0.7238890666825076,
+Mohammed (results),Demo workload,workers,multicore,1,10000000,50000,0.7125252333159248,
+Mohammed (results),Demo workload,workers,multicore,2,10000000,50000,0.37071723327971995,
+Mohammed (results),Demo workload,workers,multicore,4,10000000,50000,0.25503843335900456,
+Mohammed (results),Demo workload,workers,multicore,12,10000000,50000,0.21429956665573022,
+Mohammed (results),Demo workload,workers,distributed,1,10000000,50000,1.0461432000156492,
+Mohammed (results),Demo workload,workers,distributed,2,10000000,50000,0.8756460666578884,
+Mohammed (results),Demo workload,workers,distributed,4,10000000,50000,1.0189703333502014,
+Mohammed (results),Demo workload,workers,distributed,12,10000000,50000,1.2424873999552801,
+Mohammed (results_500k),Demo workload,workers,sequential,1,10000000,500000,0.7275536333133156,
+Mohammed (results_500k),Demo workload,workers,multicore,1,10000000,500000,0.6634984333068132,
+Mohammed (results_500k),Demo workload,workers,multicore,2,10000000,500000,0.38325110004128266,
+Mohammed (results_500k),Demo workload,workers,multicore,4,10000000,500000,0.25386466667987406,
+Mohammed (results_500k),Demo workload,workers,multicore,12,10000000,500000,0.15748466667719185,
+Mohammed (results_500k),Demo workload,workers,distributed,1,10000000,500000,0.7166495333658531,
+Mohammed (results_500k),Demo workload,workers,distributed,2,10000000,500000,0.37703263328876346,
+Mohammed (results_500k),Demo workload,workers,distributed,4,10000000,500000,0.26221933332271874,
+Mohammed (results_500k),Demo workload,workers,distributed,12,10000000,500000,0.3158632000364984,
+Janna,K-Means,size,sequential,1,10000,1000,0.011202,3.0
+Janna,K-Means,size,multicore,8,10000,1000,0.029468,3.0
+Janna,K-Means,size,distributed,8,10000,1000,0.657683,3.0
+Janna,K-Means,size,sequential,1,100000,6250,0.093866,3.0
+Janna,K-Means,size,multicore,8,100000,6250,0.082886,3.0
+Janna,K-Means,size,distributed,8,100000,6250,1.062034,3.0
+Janna,K-Means,size,sequential,1,1000000,50000,0.6517,3.0
+Janna,K-Means,size,multicore,8,1000000,50000,0.462794,3.0
+Janna,K-Means,size,distributed,8,1000000,50000,1.349919,3.0
+Janna,K-Means,workers,sequential,1,10000,1000,0.017315,3.0
+Janna,K-Means,workers,multicore,1,10000,1000,0.030058,3.0
+Janna,K-Means,workers,multicore,2,10000,1000,0.0269,3.0
+Janna,K-Means,workers,multicore,4,10000,1000,0.032131,3.0
+Janna,K-Means,workers,multicore,8,10000,1000,0.028075,3.0
+Janna,K-Means,workers,distributed,1,10000,1000,0.593782,3.0
+Janna,K-Means,workers,distributed,2,10000,1000,0.532538,3.0
+Janna,K-Means,workers,distributed,4,10000,1000,0.587621,3.0
+Janna,K-Means,workers,distributed,8,10000,1000,0.718771,3.0
+Janna,K-Means,workers,sequential,1,100000,6250,0.101247,3.0
+Janna,K-Means,workers,multicore,1,100000,6250,0.142863,3.0
+Janna,K-Means,workers,multicore,2,100000,6250,0.096712,3.0
+Janna,K-Means,workers,multicore,4,100000,6250,0.088343,3.0
+Janna,K-Means,workers,multicore,8,100000,6250,0.088071,3.0
+Janna,K-Means,workers,distributed,1,100000,6250,0.982824,3.0
+Janna,K-Means,workers,distributed,2,100000,6250,0.869043,3.0
+Janna,K-Means,workers,distributed,4,100000,6250,0.836737,3.0
+Janna,K-Means,workers,distributed,8,100000,6250,0.983564,3.0
+Janna,K-Means,workers,sequential,1,1000000,50000,0.642341,3.0
+Janna,K-Means,workers,multicore,1,1000000,50000,1.133373,3.0
+Janna,K-Means,workers,multicore,2,1000000,50000,0.627797,3.0
+Janna,K-Means,workers,multicore,4,1000000,50000,0.479653,3.0
+Janna,K-Means,workers,multicore,8,1000000,50000,0.47067,3.0
+Janna,K-Means,workers,distributed,1,1000000,50000,1.561776,3.0
+Janna,K-Means,workers,distributed,2,1000000,50000,1.122103,3.0
+Janna,K-Means,workers,distributed,4,1000000,50000,1.101533,3.0
+Janna,K-Means,workers,distributed,8,1000000,50000,1.33989,3.0
+Janna,K-Means,chunk,sequential,1,100000,10000,0.048323,3.0
+Janna,K-Means,chunk,multicore,8,100000,100,4.196034,3.0
+Janna,K-Means,chunk,multicore,8,100000,1000,0.501947,3.0
+Janna,K-Means,chunk,multicore,8,100000,10000,0.104681,3.0
+Janna,K-Means,chunk,multicore,8,100000,50000,0.163707,3.0
+Janna,K-Means,chunk,distributed,8,100000,100,78.017905,3.0
+Janna,K-Means,chunk,distributed,8,100000,1000,2.792276,3.0
+Janna,K-Means,chunk,distributed,8,100000,10000,0.490457,3.0
+Janna,K-Means,chunk,distributed,8,100000,50000,0.261565,3.0
+Mariam BFS,BFS,size,sequential,1,1000,5,0.09360139999747237,3.0
+Mariam BFS,BFS,size,multicore,4,1000,5,0.05120166667014322,3.0
+Mariam BFS,BFS,size,distributed,4,1000,5,0.80962633333426,3.0
+Mariam BFS,BFS,size,sequential,1,5000,5,1.3027421333378395,3.0
+Mariam BFS,BFS,size,multicore,4,5000,5,0.29379983333152876,3.0
+Mariam BFS,BFS,size,distributed,4,5000,5,2.965120566670521,3.0
+Mariam BFS,BFS,size,sequential,1,10000,5,2.881160366666639,3.0
+Mariam BFS,BFS,size,multicore,4,10000,5,0.7913243999998182,3.0
+Mariam BFS,BFS,size,distributed,4,10000,5,5.985986966665223,3.0
+Mariam Degree,Degree Centrality,size,sequential,1,1000,1000,0.0004882666641303028,3.0
+Mariam Degree,Degree Centrality,size,multicore,4,1000,1000,0.004351233332272386,3.0
+Mariam Degree,Degree Centrality,size,distributed,4,1000,1000,0.04299940000055358,3.0
+Mariam Degree,Degree Centrality,size,sequential,1,5000,1000,0.0015860000033474837,3.0
+Mariam Degree,Degree Centrality,size,multicore,4,5000,1000,0.02670136666711187,3.0
+Mariam Degree,Degree Centrality,size,distributed,4,5000,1000,0.3182502000029975,3.0
+Mariam Degree,Degree Centrality,size,sequential,1,10000,1000,0.003763366667650795,3.0
+Mariam Degree,Degree Centrality,size,multicore,4,10000,1000,0.1151381333329482,3.0
+Mariam Degree,Degree Centrality,size,distributed,4,10000,1000,1.2141734666668829,3.0
+Mariam BFS,BFS,workers,sequential,1,10000,5,2.910395900002186,3.0
+Mariam BFS,BFS,workers,multicore,1,10000,5,2.597013000001122,3.0
+Mariam BFS,BFS,workers,multicore,2,10000,5,0.8166254999984327,3.0
+Mariam BFS,BFS,workers,multicore,4,10000,5,0.47975370000009815,3.0
+Mariam BFS,BFS,workers,multicore,8,10000,5,0.42739866666670423,3.0
+Mariam BFS,BFS,workers,distributed,1,10000,5,3.330500366664637,3.0
+Mariam BFS,BFS,workers,distributed,2,10000,5,2.5278760333336927,3.0
+Mariam BFS,BFS,workers,distributed,4,10000,5,2.866187699998894,3.0
+Mariam BFS,BFS,workers,distributed,8,10000,5,2.643787833333287,3.0
+Mariam Degree,Degree Centrality,workers,sequential,1,10000,1000,0.0026026333325717133,3.0
+Mariam Degree,Degree Centrality,workers,multicore,1,10000,1000,0.1724306666680301,3.0
+Mariam Degree,Degree Centrality,workers,multicore,2,10000,1000,0.10290380000030079,3.0
+Mariam Degree,Degree Centrality,workers,multicore,4,10000,1000,0.11150740000448423,3.0
+Mariam Degree,Degree Centrality,workers,multicore,8,10000,1000,0.10771850000067691,3.0
+Mariam Degree,Degree Centrality,workers,distributed,1,10000,1000,1.2146847999999106,3.0
+Mariam Degree,Degree Centrality,workers,distributed,2,10000,1000,1.645156799997494,3.0
+Mariam Degree,Degree Centrality,workers,distributed,4,10000,1000,1.261412266667321,3.0
+Mariam Degree,Degree Centrality,workers,distributed,8,10000,1000,1.2718781000015345,3.0
+Mariam BFS,BFS,chunk,sequential,1,10000,1,1.1277997333333285,3.0
+Mariam BFS,BFS,chunk,multicore,4,10000,1,1.0338795999984238,3.0
+Mariam BFS,BFS,chunk,distributed,4,10000,1,12.159717133331773,3.0
+Mariam BFS,BFS,chunk,sequential,1,10000,5,1.2195749000008316,3.0
+Mariam BFS,BFS,chunk,multicore,4,10000,5,0.4625143999959012,3.0
+Mariam BFS,BFS,chunk,distributed,4,10000,5,3.276748800001466,3.0
+Mariam BFS,BFS,chunk,sequential,1,10000,10,1.189673366664162,3.0
+Mariam BFS,BFS,chunk,multicore,4,10000,10,0.43770939999982755,3.0
+Mariam BFS,BFS,chunk,distributed,4,10000,10,1.3863130333326505,3.0
+Mariam BFS,BFS,chunk,sequential,1,10000,25,1.1941358333327419,3.0
+Mariam BFS,BFS,chunk,multicore,4,10000,25,0.3737473000001046,3.0
+Mariam BFS,BFS,chunk,distributed,4,10000,25,0.8693414333344359,3.0
+Mariam Degree,Degree Centrality,chunk,sequential,1,10000,100,0.004172533334591814,3.0
+Mariam Degree,Degree Centrality,chunk,multicore,4,10000,100,0.9276135666683937,3.0
+Mariam Degree,Degree Centrality,chunk,distributed,4,10000,100,12.428170866668856,3.0
+Mariam Degree,Degree Centrality,chunk,sequential,1,10000,1000,0.003114966668363195,3.0
+Mariam Degree,Degree Centrality,chunk,multicore,4,10000,1000,0.10267343333301444,3.0
+Mariam Degree,Degree Centrality,chunk,distributed,4,10000,1000,2.2201094333298292,3.0
+Mariam Degree,Degree Centrality,chunk,sequential,1,10000,5000,0.0024453999988812334,3.0
+Mariam Degree,Degree Centrality,chunk,multicore,4,10000,5000,0.04779029999675307,3.0
+Mariam Degree,Degree Centrality,chunk,distributed,4,10000,5000,0.3159825666674199,3.0
+Mariam Degree,Degree Centrality,chunk,sequential,1,10000,10000,0.002331300000757134,3.0
+Mariam Degree,Degree Centrality,chunk,multicore,4,10000,10000,0.030373200001728645,3.0
+Mariam Degree,Degree Centrality,chunk,distributed,4,10000,10000,0.16693400000076508,3.0
