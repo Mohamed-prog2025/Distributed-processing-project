@@ -1,0 +1,25 @@
+algorithm,mode,n_workers,nodes,edges,chunk_size,reps,total_time,same_as_sequential
+BFS,sequential,1,10000,50000,1,3,1.1277997333333285,True
+BFS,multiprocessing,4,10000,50000,1,3,1.0338795999984238,True
+BFS,distributed,4,10000,50000,1,3,12.159717133331773,True
+BFS,sequential,1,10000,50000,5,3,1.2195749000008316,True
+BFS,multiprocessing,4,10000,50000,5,3,0.4625143999959012,True
+BFS,distributed,4,10000,50000,5,3,3.276748800001466,True
+BFS,sequential,1,10000,50000,10,3,1.189673366664162,True
+BFS,multiprocessing,4,10000,50000,10,3,0.43770939999982755,True
+BFS,distributed,4,10000,50000,10,3,1.3863130333326505,True
+BFS,sequential,1,10000,50000,25,3,1.1941358333327419,True
+BFS,multiprocessing,4,10000,50000,25,3,0.3737473000001046,True
+BFS,distributed,4,10000,50000,25,3,0.8693414333344359,True
+Degree Centrality,sequential,1,10000,50000,100,3,0.004172533334591814,True
+Degree Centrality,multiprocessing,4,10000,50000,100,3,0.9276135666683937,True
+Degree Centrality,distributed,4,10000,50000,100,3,12.428170866668856,True
+Degree Centrality,sequential,1,10000,50000,1000,3,0.003114966668363195,True
+Degree Centrality,multiprocessing,4,10000,50000,1000,3,0.10267343333301444,True
+Degree Centrality,distributed,4,10000,50000,1000,3,2.2201094333298292,True
+Degree Centrality,sequential,1,10000,50000,5000,3,0.0024453999988812334,True
+Degree Centrality,multiprocessing,4,10000,50000,5000,3,0.04779029999675307,True
+Degree Centrality,distributed,4,10000,50000,5000,3,0.3159825666674199,True
+Degree Centrality,sequential,1,10000,50000,10000,3,0.002331300000757134,True
+Degree Centrality,multiprocessing,4,10000,50000,10000,3,0.030373200001728645,True
+Degree Centrality,distributed,4,10000,50000,10000,3,0.16693400000076508,True
