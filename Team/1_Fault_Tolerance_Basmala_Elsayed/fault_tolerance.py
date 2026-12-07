@@ -1,15 +1,39 @@
 import csv
+import importlib.util
 from pathlib import Path
+import sys
 import threading
 import time
 import numpy as np
 
-from backends import open_backend
-from monte_carlo_badr import (
-    calculate_risk_metrics,
-    generate_chunk_tasks,
-    process_chunk_task,
+
+def _load_module_from_path(module_name: str, file_path: Path):
+    if not file_path.exists():
+        raise FileNotFoundError(f"Could not find {module_name}.py at: {file_path}")
+    spec = importlib.util.spec_from_file_location(module_name, file_path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+_TEAM_DIR = Path(__file__).resolve().parent.parent
+_MON_DIR = str(_TEAM_DIR / "2_Monitoring_Scalability_Mohammed")
+if _MON_DIR not in sys.path:
+    sys.path.insert(0, _MON_DIR)
+
+_backends_mod = _load_module_from_path(
+    "backends",
+    _TEAM_DIR / "2_Monitoring_Scalability_Mohammed" / "backends.py",
 )
+open_backend = _backends_mod.open_backend
+
+_badr_mod = _load_module_from_path(
+    "monte_carlo_badr",
+    _TEAM_DIR / "3_Monte_Carlo_Badr" / "monte_carlo_badr.py",
+)
+calculate_risk_metrics = _badr_mod.calculate_risk_metrics
+generate_chunk_tasks = _badr_mod.generate_chunk_tasks
+process_chunk_task = _badr_mod.process_chunk_task
 
 
 def monte_carlo_ft_task(size: int, chunk_seed: int) -> np.ndarray:
