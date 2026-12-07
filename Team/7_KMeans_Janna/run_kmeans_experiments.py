@@ -47,7 +47,6 @@ PAR_MODES = ["multiprocessing"] + (["distributed"] if HAVE_DASK else [])
 COLORS = {"multiprocessing": "tab:orange", "distributed": "tab:green", "sequential": "tab:blue"}
 
 
-# --------------------------------------------------------------------------- #
 def write_csv(path, rows):
     """CSV writer that accepts rows with different columns (union of all keys)."""
     if not rows:
@@ -101,9 +100,7 @@ def warn_no_dask():
               "Run `pip install -r requirements.txt` to include them.", flush=True)
 
 
-# =========================================================================== #
 # K1 - execution time, quality, iterations: sizes x K x modes
-# =========================================================================== #
 def exp_time_quality(eng, out, sizes, ks, n_workers, reps, d):
     print(f"\n=== K1  time & quality  (sizes={sizes}, K={ks}, workers={n_workers}, d={d}) ===", flush=True)
     warn_no_dask()
@@ -173,9 +170,7 @@ def exp_time_quality(eng, out, sizes, ks, n_workers, reps, d):
     return rows
 
 
-# =========================================================================== #
 # K2 - speedup / efficiency vs workers (+ worker timeline)
-# =========================================================================== #
 def exp_scalability(eng, out, sizes, K, workers, reps, d):
     print(f"\n=== K2  scalability (sizes={sizes}, K={K}, workers={workers}) ===", flush=True)
     rows, timeline_run = [], None
@@ -238,9 +233,7 @@ def exp_scalability(eng, out, sizes, K, workers, reps, d):
     return rows
 
 
-# =========================================================================== #
 # K3 - chunk size
-# =========================================================================== #
 def exp_chunks(eng, out, N, K, n_workers, reps, d, sizes=(100, 1_000, 10_000, 50_000), iters=5):
     print(f"\n=== K3  chunk size (N={N:,}, K={K}, {n_workers} workers, {iters} fixed iterations) ===", flush=True)
     X, c0, t_init = make_problem(N, K, d)
@@ -293,9 +286,7 @@ def exp_chunks(eng, out, N, K, n_workers, reps, d, sizes=(100, 1_000, 10_000, 50
     return rows
 
 
-# =========================================================================== #
 # K4 - communication overhead (Dask scatter on/off)
-# =========================================================================== #
 def exp_communication(eng, out, N, K, n_workers, reps, d, iters=10):
     print(f"\n=== K4  communication overhead (N={N:,}, K={K}, {n_workers} workers) ===", flush=True)
     X, c0, t_init = make_problem(N, K, d)
@@ -343,9 +334,7 @@ def exp_communication(eng, out, N, K, n_workers, reps, d, iters=10):
     return rows
 
 
-# =========================================================================== #
 # K5 - cluster visualization
-# =========================================================================== #
 def exp_visualization(eng, out, N, K, d, n_workers):
     print(f"\n=== K5  visualization (N={N:,}, K={K}, d={d}) ===", flush=True)
     X, true_labels = generate_blobs(N, d=d, k_true=K, seed=1, return_labels=True)
@@ -380,7 +369,6 @@ def exp_visualization(eng, out, N, K, d, n_workers):
     return results
 
 
-# =========================================================================== #
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--quick", action="store_true", help="small sizes, 2 repetitions")
