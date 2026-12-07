@@ -25,9 +25,7 @@ from typing import Dict, List, Optional, Tuple
 import numpy as np
 
 
-# --------------------------------------------------------------------------- #
 # Synthetic data
-# --------------------------------------------------------------------------- #
 def generate_blobs(n: int, d: int = 2, k_true: int = 5, seed: int = 0, cluster_std: float = 1.0,
                    center_box: float = 10.0, return_labels: bool = False):
     """n points around k_true random centers (Gaussian noise). Fully reproducible from `seed`.
@@ -48,9 +46,7 @@ def generate_blobs(n: int, d: int = 2, k_true: int = 5, seed: int = 0, cluster_s
     return (X, labels) if return_labels else X
 
 
-# --------------------------------------------------------------------------- #
 # Loading
-# --------------------------------------------------------------------------- #
 def load_dataset(path: str, delimiter: Optional[str] = None, columns: Optional[List[str]] = None,
                  max_rows: Optional[int] = None) -> Tuple[np.ndarray, List[str]]:
     """Load numeric data. Returns (raw matrix possibly containing NaN, column names).
@@ -92,9 +88,7 @@ def _as_2d(X: np.ndarray) -> np.ndarray:
     return X
 
 
-# --------------------------------------------------------------------------- #
 # Preprocessing
-# --------------------------------------------------------------------------- #
 @dataclass
 class PrepReport:
     rows_in: int = 0
@@ -168,9 +162,7 @@ def inverse_scale(centers: np.ndarray, rep: PrepReport) -> np.ndarray:
     return centers * rep.scale + rep.mean
 
 
-# --------------------------------------------------------------------------- #
 # Convenience for the GUI / experiments
-# --------------------------------------------------------------------------- #
 def prepare(source: str = "generate", path: Optional[str] = None, n: int = 100_000, d: int = 2,
             k_true: int = 5, seed: int = 0, cluster_std: float = 1.0, scaling: str = "none",
             missing: str = "drop", subsample: Optional[int] = None, columns: Optional[List[str]] = None):
