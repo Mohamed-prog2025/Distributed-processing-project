@@ -40,7 +40,7 @@ class KMeansCorrectness(unittest.TestCase):
         cls.CS = 4_321                                  # does NOT divide 30,000 evenly
         cls.ref = cls.eng.run(cls.algo, cls.X, mode="sequential", chunk_size=cls.CS)
 
-    # ---- 1. same centers + same number of iterations in all modes ---------- #
+    # 1. same centers + same number of iterations in all modes #
     def test_all_modes_same_centers_and_iterations(self):
         self.assertEqual(self.ref.status, "completed")
         self.assertGreater(self.ref.metrics.iterations, 2)
@@ -59,7 +59,7 @@ class KMeansCorrectness(unittest.TestCase):
                     self.assertEqual(out.status, "completed", (mode, sched, out.error))
                     np.testing.assert_array_equal(out.result["centers"], self.ref.result["centers"], (mode, sched))
 
-    # ---- 2. match scikit-learn started from the same centers ---------------- #
+    # 2. match scikit-learn started from the same centers #
     def test_matches_sklearn(self):
         sk = SkKMeans(n_clusters=self.K, init=self.c0, n_init=1, algorithm="lloyd",
                       tol=0.0, max_iter=200).fit(self.X)
@@ -74,7 +74,7 @@ class KMeansCorrectness(unittest.TestCase):
         sk = SkKMeans(n_clusters=self.K, init=self.c0, n_init=1, algorithm="lloyd", tol=0.0, max_iter=300).fit(self.X)
         np.testing.assert_allclose(mine.result["centers"], sk.cluster_centers_, atol=1e-5)
 
-    # ---- 3. chunk sizes: nothing lost, nothing counted twice ---------------- #
+    # 3. chunk sizes: nothing lost, nothing counted twice #
     def test_uneven_chunk_sizes_no_point_lost_or_duplicated(self):
         n = len(self.X)
         for cs in (1_000, 7, 29_999, 30_000, 30_001, 1_000_000):
@@ -100,7 +100,7 @@ class KMeansCorrectness(unittest.TestCase):
             np.testing.assert_allclose(out.result["centers"], base, rtol=1e-9, atol=1e-9)
             self.assertEqual(out.metrics.n_tasks, -(-len(self.X) // cs))
 
-    # ---- 4. one worker, more workers than chunks ---------------------------- #
+    # 4. one worker, more workers than chunks #
     def test_one_worker(self):
         for mode in PARALLEL:
             out = self.eng.run(self.algo, self.X, mode=mode, n_workers=1, chunk_size=self.CS)
@@ -119,7 +119,7 @@ class KMeansCorrectness(unittest.TestCase):
                                                         chunk_size=20_000).result["centers"],
                                            rtol=1e-9, atol=1e-9)
 
-    # ---- 5. very small and very large datasets ------------------------------ #
+    # 5. very small and very large datasets #
     def test_very_small_datasets(self):
         X = generate_blobs(12, d=2, k_true=3, seed=2)
         algo = KMeans(k=3, tol=0.0, max_iter=50, seed=1)
@@ -157,10 +157,10 @@ class KMeansCorrectness(unittest.TestCase):
             self.assertEqual(out.metrics.iterations, ref.metrics.iterations)
             np.testing.assert_array_equal(out.result["centers"], ref.result["centers"], mode)
 
-    # ---- 6. empty clusters / degenerate data -------------------------------- #
+    # 6. empty clusters / degenerate data #
     def test_empty_cluster_keeps_old_center_in_every_mode(self):
         X = generate_blobs(2_000, d=2, k_true=2, seed=8)
-        far = np.vstack([init_centers(X, 2, seed=1), [[1e6, 1e6]]])      # a 3rd center nobody is close to
+        far = np.vstack([init_centers(X, 2, seed=1), [[1e6, 1e6]]])      
         algo = KMeans(k=3, tol=0.0, max_iter=50, initial_centers=far)
         ref = self.eng.run(algo, X, mode="sequential", chunk_size=300)
         np.testing.assert_array_equal(ref.result["centers"][2], [1e6, 1e6])
@@ -192,7 +192,7 @@ class KMeansCorrectness(unittest.TestCase):
         h = np.array(self.ref.result["history"]["inertia"])
         self.assertTrue(np.all(np.diff(h) <= 1e-6 * h[:-1]))
 
-    # ---- 7. fault tolerance: result still correct --------------------------- #
+    # 7. fault tolerance: result still correct #
     def test_task_exception_retried_result_correct(self):
         for mode in ["sequential"] + PARALLEL:
             out = self.eng.run(self.algo, self.X, mode=mode, n_workers=2, chunk_size=self.CS,
