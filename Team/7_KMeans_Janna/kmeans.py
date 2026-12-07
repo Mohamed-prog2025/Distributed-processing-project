@@ -40,9 +40,7 @@ import numpy as np
 from algorithms.base import Algorithm
 
 
-# --------------------------------------------------------------------------- #
 # Initialisation (shared by every mode -> "all modes start from the same centers")
-# --------------------------------------------------------------------------- #
 def init_centers(data: np.ndarray, k: int, seed: int = 0, method: str = "kmeans++") -> np.ndarray:
     """Return K initial centers (K x d, float64). Deterministic for a given seed.
 
@@ -82,9 +80,7 @@ def _sq_dist_to_point(data: np.ndarray, p: np.ndarray, block: int = 200_000) -> 
     return out
 
 
-# --------------------------------------------------------------------------- #
 # The numerical kernel (runs inside the workers)
-# --------------------------------------------------------------------------- #
 def assign_labels(points: np.ndarray, centers: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
     """Nearest center of every point.  Returns (labels, squared distance to that center)."""
     c_sq = np.einsum("ij,ij->i", centers, centers)              # ||c||^2          (K,)
@@ -92,7 +88,7 @@ def assign_labels(points: np.ndarray, centers: np.ndarray) -> Tuple[np.ndarray, 
     d2 = x_sq[:, None] - 2.0 * (points @ centers.T) + c_sq[None, :]
     labels = d2.argmin(axis=1)
     best = d2[np.arange(len(points)), labels]
-    np.maximum(best, 0.0, out=best)                             # kill tiny negative rounding errors
+    np.maximum(best, 0.0, out=best)                             
     return labels, best
 
 
@@ -123,9 +119,7 @@ def predict(data: np.ndarray, centers: np.ndarray, block: int = 200_000) -> np.n
                            for s in range(0, len(data), block)]) if len(data) else np.empty(0, dtype=np.int64)
 
 
-# --------------------------------------------------------------------------- #
 # The Algorithm (engine contract)
-# --------------------------------------------------------------------------- #
 class KMeans(Algorithm):
     name = "K-Means"
     description = ("Lloyd's K-Means. Workers assign the points of their chunk to the nearest "
@@ -144,7 +138,6 @@ class KMeans(Algorithm):
         if self.initial_centers is not None and len(self.initial_centers) != self.k:
             raise ValueError("initial_centers must have exactly k rows")
 
-    # ---- engine hooks ------------------------------------------------------ #
     def split(self, data: np.ndarray, chunk_size: int) -> List[np.ndarray]:
         chunk_size = max(1, int(chunk_size))
         return [data[i:i + chunk_size] for i in range(0, len(data), chunk_size)]
