@@ -83,8 +83,8 @@ def _sq_dist_to_point(data: np.ndarray, p: np.ndarray, block: int = 200_000) -> 
 # The numerical kernel (runs inside the workers)
 def assign_labels(points: np.ndarray, centers: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
     """Nearest center of every point.  Returns (labels, squared distance to that center)."""
-    c_sq = np.einsum("ij,ij->i", centers, centers)              # ||c||^2          (K,)
-    x_sq = np.einsum("ij,ij->i", points, points)                # ||x||^2          (n,)
+    c_sq = np.einsum("ij,ij->i", centers, centers)            
+    x_sq = np.einsum("ij,ij->i", points, points)               
     d2 = x_sq[:, None] - 2.0 * (points @ centers.T) + c_sq[None, :]
     labels = d2.argmin(axis=1)
     best = d2[np.arange(len(points)), labels]
